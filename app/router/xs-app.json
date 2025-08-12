@@ -1,0 +1,34 @@
+{
+  "welcomeFile": "/apps/appsapsaporders/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+  "source": "^/apps/appsapsaporders/odata/v4/(.*)$",
+  "target": "/odata/v4/$1",
+  "destination": "srv-api",
+  "csrfProtection": false,
+  "authenticationType": "xsuaa"
+},
+
+    {
+      "source": "^/apps/(.*)$",
+      "target": "$1",
+      "service": "html5-apps-repo-rt",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/srv/(.*)$",
+      "target": "$1",
+      "destination": "srv-api",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/odata/v4/(.*)$",
+      "target": "/odata/v4/$1",
+      "destination": "srv-api",
+      "csrfProtection": false,
+      "authenticationType": "xsuaa"
+    }
+   
+  ]
+}
